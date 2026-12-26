@@ -1,0 +1,1912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>SnoozeQuest — One bell. Every wake-up.</title>
+<meta name="description" content="SnoozeQuest turns your alarm into a twin-bell puzzle clock: solve one of seven quick games to silence the bell and earn your snooze. Offline-first, no account needed. Coming soon to Android and iOS.">
+<meta name="keywords" content="SnoozeQuest, puzzle alarm clock, game alarm, wake up games, alarm app, Wordle alarm, mini sudoku, reflex game, offline alarm, Android alarm, iOS alarm, earn your snooze">
+<meta name="author" content="SnoozeQuest">
+<meta name="theme-color" content="#0B0E1A">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="https://snoozequest.kartavyeah.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SnoozeQuest">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://snoozequest.kartavyeah.com/">
+<meta property="og:title" content="SnoozeQuest — One bell. Every wake-up.">
+<meta property="og:description" content="Seven quick games stand between you and the snooze button. Solve one, the puzzle seats, the buzzing stops. Coming soon to Android and iOS.">
+<meta property="og:image" content="https://snoozequest.kartavyeah.com/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SnoozeQuest hero: a 3D indigo twin-bell alarm clock with an amber puzzle piece floating in front, over a dawn city skyline.">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SnoozeQuest — One bell. Every wake-up.">
+<meta name="twitter:description" content="An alarm clock that makes you earn your snooze. Solve a quick game, silence the twin-bell clock. Coming soon to Android and iOS.">
+<meta name="twitter:image" content="https://snoozequest.kartavyeah.com/assets/og.jpg">
+<meta name="twitter:image:alt" content="SnoozeQuest hero: a 3D indigo twin-bell alarm clock with an amber puzzle piece floating in front, over a dawn city skyline.">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SnoozeQuest",
+  "url": "https://snoozequest.kartavyeah.com/",
+  "image": "https://snoozequest.kartavyeah.com/assets/og.jpg",
+  "logo": "https://snoozequest.kartavyeah.com/assets/logo-dark.png",
+  "description": "SnoozeQuest is an alarm clock that makes you earn your snooze: a twin-bell puzzle alarm with seven quick games. Solve the challenge to silence the bell. Offline-first, with optional accounts and no account required to wake up.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Alarm Clock",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/PreOrder"
+  },
+  "featureList": [
+    "Twin-bell puzzle alarm clock",
+    "Seven quick wake-up games: Today's Wordle, Flappy Ball, Reflex Tap, Mini Sudoku, Word Chains, Geo Quiz, Hunter Word Guesser",
+    "Earn your snooze by solving a game",
+    "Offline-first: alarms and games run on-device",
+    "Streaks for solved mornings",
+    "No account needed"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SnoozeQuest",
+    "url": "https://snoozequest.kartavyeah.com/",
+    "logo": "https://snoozequest.kartavyeah.com/assets/logo-dark.png"
+  }
+}
+</script>
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!--
+  SnoozeQuest marketing site — single static page, no build step.
+  Three.js 0.164.1 (ES modules via importmap) and GSAP 3.12.5 + ScrollTrigger via jsDelivr.
+  All 3D art is procedural (no model or texture downloads). Images live in ./assets/.
+-->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+  /* ============================================================
+     Tokens
+     ============================================================ */
+  :root{
+    --bg:#05060d;
+    --stage:#0b0e1a;
+    --ink:#f5f3ef;
+    --muted:rgba(245,243,239,.72);
+    --faint:rgba(245,243,239,.5);
+    --amber:#ff8f00;
+    --amber-hi:#ffc107;
+    --amber-soft:#ffb03a;
+    --cyan:#8ff3ff;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.16);
+    --glass:rgba(255,255,255,.055);
+    --display:"Bricolage Grotesque","Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+    --body:"Geist","Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --wrap:min(1180px,100% - 48px);
+    --nav-h:70px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.6;font-weight:400;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  body::after{ /* film grain over everything, very quiet */
+    content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:rgba(255,143,0,.85);color:#1a1200}
+  img{max-width:100%;height:auto}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--amber-hi);outline-offset:3px;border-radius:10px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:fixed;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--amber);color:#1a1200;font-weight:700;text-decoration:none;transition:top .25s}
+  .skip:focus{top:14px}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  section[id],footer[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
+
+  /* Reveal (progressive enhancement — visible without JS) */
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+  html.js .reveal.in{opacity:1;transform:none}
+
+  /* ============================================================
+     Fixed glass nav
+     ============================================================ */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid transparent;transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease}
+  .nav.scrolled{background:rgba(6,8,16,.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--line)}
+  .nav-inner{width:var(--wrap);margin-inline:auto;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.025em;line-height:1}
+  .brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(143,243,255,.28))}
+  .brand em{font-style:normal;color:var(--amber-hi)}
+  .nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+  .nav-links a{display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;letter-spacing:.005em;transition:color .25s,background .25s}
+  .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.065)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:#1a1200;background:linear-gradient(180deg,#ffb43f,#ff8f00);border:1px solid rgba(255,255,255,.26);box-shadow:0 10px 26px rgba(255,143,0,.28),inset 0 1px 0 rgba(255,255,255,.42);transition:transform .25s var(--ease),box-shadow .3s;white-space:nowrap}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,143,0,.4),inset 0 1px 0 rgba(255,255,255,.42)}
+  .nav-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--amber),var(--amber-hi) 55%,var(--cyan));opacity:0;transition:opacity .4s}
+  .nav.scrolled .nav-progress{opacity:1}
+
+  /* ============================================================
+     Fixed 3D stage + hero
+     ============================================================ */
+  .stage{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(760px 540px at 64% 62%, rgba(255,143,0,.17), transparent 64%),
+      radial-gradient(1000px 720px at 62% 58%, rgba(255,170,70,.085), transparent 62%),
+      radial-gradient(1280px 900px at 50% 28%, #1c2036 0%, #0b0e1a 54%, #05060d 100%);
+  }
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:auto;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 1.2s ease}
+  .stage canvas:active{cursor:grabbing}
+  html.gl-ready .stage canvas{opacity:1}
+  html.no-webgl .stage canvas{display:none}
+  .stage-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 92% at 50% 42%, transparent 52%, rgba(0,0,0,.55) 100%)}
+  .fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:24px}
+  html.no-webgl .fallback{display:flex}
+  .fallback-inner{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translate(24vw,-4vh)}
+  .fallback img{width:min(280px,52vw);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 34px rgba(143,243,255,.4)) drop-shadow(0 0 64px rgba(255,143,0,.32))}
+  .fallback p{margin:0;font-family:var(--display);font-weight:640;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em}
+  .fallback p em{font-style:normal;color:var(--amber-hi)}
+
+  .hero{
+    position:relative;z-index:2;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:calc(var(--nav-h) + 34px) 0 104px;pointer-events:none;
+  }
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,13,.86) 0%,rgba(5,6,13,.6) 24%,rgba(5,6,13,.18) 40%,rgba(5,6,13,0) 52%)}
+  .hero-inner{width:var(--wrap);margin-inline:auto}
+  .hero-copy{max-width:560px;will-change:transform,opacity}
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 15px 8px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13px;font-weight:500;color:rgba(245,243,239,.88);letter-spacing:.01em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,143,0,.18),0 0 14px rgba(255,143,0,.9);animation:pulse 2.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,143,0,.05),0 0 20px rgba(255,143,0,.95)}}
+  .hero h1{
+    margin:20px 0 0;font-family:var(--display);font-weight:700;
+    font-size:clamp(50px,7vw,96px);line-height:.93;letter-spacing:-.048em;color:var(--ink);
+    text-shadow:0 10px 50px rgba(5,6,13,.55);
+  }
+  .hero h1 .line{display:block}
+  .hero h1 .line > span{display:inline-block}
+  .hl{
+    background:linear-gradient(100deg,#ffd54f 0%,#ffc107 22%,#ff8f00 68%,#ffb03a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
+  .hero h1 .hl{filter:drop-shadow(0 0 28px rgba(255,143,0,.30))}
+  .hero-sub{margin:26px 0 0;max-width:432px;font-size:clamp(16px,1.4vw,18.5px);line-height:1.58;color:var(--muted)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;pointer-events:auto}
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;font-family:var(--body);font-weight:600;font-size:16px;line-height:1;text-decoration:none;border:1px solid transparent;white-space:nowrap;overflow:hidden;transition:transform .25s var(--ease),box-shadow .3s,background .3s,border-color .3s}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{color:#1a1200;font-weight:700;background:linear-gradient(180deg,#ffb43f,#ff8f00);border-color:rgba(255,255,255,.28);box-shadow:0 20px 46px rgba(255,143,0,.34),inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-primary::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.4) 48%,transparent 62%);transform:translateX(-130%);transition:transform .9s var(--ease)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 26px 58px rgba(255,143,0,.46),inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-primary:hover::after{transform:translateX(130%)}
+  .btn-primary .arr{transition:transform .3s var(--ease)}
+  .btn-primary:hover .arr{transform:translateX(4px)}
+  .btn-ghost{color:var(--ink);background:rgba(255,255,255,.06);border-color:var(--line-strong);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .btn-ghost svg{color:var(--amber-hi);transition:transform .5s var(--ease)}
+  .btn-ghost:hover svg{transform:rotate(-14deg)}
+  .btn:active{transform:scale(.97)}
+  .hero-micro{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:24px 0 0;padding:0;font-size:14px;color:rgba(245,243,239,.72);letter-spacing:.005em}
+  .hero-micro li{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .hero-micro li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,143,0,.9);flex:none}
+  .hero-foot{position:absolute;left:0;right:0;bottom:24px;will-change:transform,opacity}
+  .hero-foot-inner{width:var(--wrap);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .hint{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;font-size:13px;color:rgba(245,243,239,.84);background:rgba(10,12,20,.5);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);white-space:nowrap}
+  .hint b{color:var(--amber-hi);font-weight:600}
+  .hint svg{width:15px;height:15px;color:var(--cyan);flex:none}
+  .cue{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:rgba(245,243,239,.82);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;pointer-events:auto;transition:color .25s}
+  .cue:hover{color:var(--ink)}
+  .cue i{position:relative;display:block;width:1px;height:40px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));overflow:hidden}
+  .cue i::after{content:"";position:absolute;left:-1px;top:-8px;width:3px;height:12px;border-radius:99px;background:var(--amber-hi);box-shadow:0 0 10px var(--amber);animation:cueDrop 2.2s var(--ease) infinite}
+  @keyframes cueDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+
+  /* CSS entrance for hero copy */
+  html.js.gl-ready .hero-copy > *{animation:riseIn .95s var(--ease) both}
+  html.js.gl-ready .hero-copy > *:nth-child(1){animation-delay:.08s}
+  html.js.gl-ready .hero-copy > *:nth-child(2){animation-delay:.16s}
+  html.js.gl-ready .hero-copy > *:nth-child(3){animation-delay:.26s}
+  html.js.gl-ready .hero-copy > *:nth-child(4){animation-delay:.36s}
+  html.js.gl-ready .hero-copy > *:nth-child(5){animation-delay:.44s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  /* ============================================================
+     Sheet that slides over the fixed stage
+     ============================================================ */
+  .sheet{
+    position:relative;z-index:3;background:var(--bg);
+    border-radius:clamp(28px,3.6vw,48px) clamp(28px,3.6vw,48px) 0 0;
+    border-top:1px solid rgba(255,255,255,.1);
+    box-shadow:0 -40px 110px rgba(0,0,0,.6);
+    overflow:clip;
+  }
+  .section{position:relative;padding:clamp(84px,10vw,148px) 0}
+  .tag{display:inline-flex;align-items:center;gap:12px;margin:0;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-hi)}
+  .tag::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--amber-hi))}
+  .h2{margin:20px 0 0;font-family:var(--display);font-weight:640;font-size:clamp(34px,4.5vw,62px);line-height:1.02;letter-spacing:-.038em;color:var(--ink);text-wrap:balance}
+  .lead{margin:0;color:var(--muted);font-size:clamp(16px,1.3vw,17.5px);line-height:1.62;max-width:430px}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px 56px;align-items:end;margin-bottom:clamp(40px,5.4vw,76px)}
+  .sec-head .lead{padding-bottom:6px}
+
+  /* Marquee */
+  .marquee{
+    overflow:hidden;padding:20px 0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-list{display:flex;align-items:center;gap:46px;list-style:none;margin:0;padding:0 46px 0 0;flex:none}
+  .marquee-list li{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:16.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,243,239,.84)}
+  .marquee-list li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--dot,#ffc107);transform:rotate(45deg);box-shadow:0 0 12px var(--dot,#ffc107);flex:none}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* How it works */
+  .how{background:radial-gradient(900px 480px at 88% 0%, rgba(255,143,0,.07), transparent 65%)}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+  .step{position:relative;padding:40px 36px 8px 0}
+  .step + .step{padding-left:36px;padding-right:20px;border-left:1px solid var(--line)}
+  .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--amber-hi);box-shadow:0 0 0 5px rgba(255,143,0,.16),0 0 18px rgba(255,143,0,.8)}
+  .step + .step::before{left:36px}
+  .step-num{
+    display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(54px,4.8vw,74px);line-height:1;letter-spacing:-.05em;
+    background:linear-gradient(180deg,rgba(255,205,80,.98) 0%,rgba(255,160,30,.55) 55%,rgba(255,143,0,0) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .step h3{margin:18px 0 12px;font-family:var(--display);font-weight:640;font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+  .step p{margin:0;max-width:330px;color:var(--muted);font-size:15.5px;line-height:1.64}
+
+  /* Games */
+  .games{background:radial-gradient(900px 520px at 8% 12%, rgba(143,243,255,.05), transparent 62%)}
+  .games-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+  .game-card{
+    position:relative;grid-column:span 3;display:flex;flex-direction:column;padding:14px 14px 22px;border-radius:28px;
+    background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.018));
+    border:1px solid rgba(255,255,255,.085);overflow:hidden;isolation:isolate;
+    transition:transform .55s var(--ease),border-color .4s ease,box-shadow .5s ease;
+  }
+  .game-card:nth-child(n+5){grid-column:span 4}
+  .game-card::before{content:"";position:absolute;inset:-1px;z-index:-1;background:radial-gradient(72% 44% at 50% 0%,var(--accent),transparent 72%);opacity:.17;transition:opacity .5s ease}
+  .game-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2);border-color:color-mix(in srgb,var(--accent) 52%,rgba(255,255,255,.1));box-shadow:0 34px 64px -34px rgba(0,0,0,.85),0 24px 60px -34px var(--accent)}
+  .game-card:hover::before{opacity:.36}
+  .game-thumb{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#0a0d18;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 34px -20px rgba(0,0,0,.85)}
+  .game-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%;transition:transform 1s var(--ease);filter:saturate(1.05)}
+  .game-card:hover .game-thumb img{transform:scale(1.045)}
+  .game-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 58%,rgba(5,6,13,.62) 100%)}
+  .game-info{padding:18px 6px 0}
+  .game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .game-top .gdot{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+  .game-top .gdot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .game-card h3{margin:0 0 8px;font-family:var(--display);font-weight:640;font-size:clamp(21px,1.75vw,26px);letter-spacing:-.024em;line-height:1.14;color:var(--ink)}
+  .game-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.58}
+  .games-foot{display:flex;align-items:center;gap:10px;margin:34px 0 0;color:var(--muted);font-size:14.5px}
+  .games-foot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(143,243,255,.9);flex:none}
+
+  /* Why it works */
+  .why{background:radial-gradient(820px 560px at 92% 30%, rgba(255,143,0,.075), transparent 65%);border-top:1px solid rgba(255,255,255,.05)}
+  .why-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,6vw,84px);align-items:start}
+  .why-intro .lead{margin-top:24px;max-width:400px}
+  .alarm-card{
+    position:relative;display:flex;align-items:center;gap:18px;max-width:390px;margin-top:38px;padding:20px 22px;border-radius:24px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022));
+    border:1px solid var(--line-strong);box-shadow:0 34px 70px -34px rgba(0,0,0,.9);
+  }
+  .alarm-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 120% at 100% 0%,rgba(255,143,0,.26),transparent 66%)}
+  .alarm-card > *{position:relative}
+  .alarm-time{font-family:var(--display);font-weight:700;font-size:42px;line-height:1;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+  .alarm-time span{margin-left:4px;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--amber-hi)}
+  .alarm-sub{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+  .alarm-toggle{position:relative;flex:none;width:52px;height:30px;margin-left:auto;border-radius:999px;background:linear-gradient(180deg,#ffb43f,#ff8f00);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 18px rgba(255,143,0,.38)}
+  .alarm-toggle::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff7e8;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .alarm-caption{margin:14px 0 0;font-size:13px;color:var(--faint);letter-spacing:.01em}
+  .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+  .feature{padding:32px 30px 32px 0;border-bottom:1px solid var(--line)}
+  .feature:nth-child(even){padding-left:30px;padding-right:0;border-left:1px solid var(--line)}
+  .feature-ico{display:grid;place-items:center;width:46px;height:46px;margin-bottom:20px;border-radius:15px;color:var(--amber-hi);background:rgba(255,143,0,.10);border:1px solid rgba(255,143,0,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .feature-ico.cyan{color:var(--cyan);background:rgba(143,243,255,.08);border-color:rgba(143,243,255,.24)}
+  .feature-ico svg{width:22px;height:22px}
+  .feature h3{margin:0 0 10px;font-family:var(--display);font-weight:640;font-size:21px;letter-spacing:-.022em;line-height:1.2;color:var(--ink)}
+  .feature p{margin:0;color:var(--muted);font-size:15px;line-height:1.64}
+
+  /* Manifesto */
+  .manifesto{
+    position:relative;overflow:clip;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(900px 560px at 10% 14%, rgba(255,143,0,.11), transparent 64%),
+      radial-gradient(820px 560px at 94% 86%, rgba(143,243,255,.065), transparent 64%),
+      #070913;
+  }
+  .manifesto::after{content:"";position:absolute;right:-160px;top:-140px;width:440px;height:440px;border-radius:50%;pointer-events:none;border:1px solid rgba(255,255,255,.07);box-shadow:0 0 0 64px rgba(255,255,255,.018),0 0 0 140px rgba(255,255,255,.012),0 0 0 236px rgba(255,255,255,.008)}
+  .manifesto .wrap{position:relative;z-index:1}
+  .manifesto-quote{margin:28px 0 0;max-width:1060px;font-family:var(--display);font-weight:640;font-size:clamp(31px,4.8vw,68px);line-height:1.05;letter-spacing:-.038em;color:var(--ink);text-wrap:balance}
+  .manifesto-quote .w{display:inline-block}
+  .manifesto-quote .w.em{color:var(--amber-hi)}
+  .manifesto-quote .w.dim{color:rgba(245,243,239,.52)}
+  html.gsap-ready .manifesto-quote .w{opacity:.12}
+  .manifesto-body{margin:46px 0 0 auto;max-width:560px;color:var(--muted);font-size:clamp(16px,1.4vw,18px);line-height:1.68}
+  .manifesto-sign{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:600;font-size:15px;color:var(--ink)}
+  .manifesto-sign::before{content:"";width:34px;height:1px;background:var(--amber);flex:none}
+
+  /* Download */
+  .download{background:radial-gradient(760px 480px at 50% 40%, rgba(255,143,0,.07), transparent 68%)}
+  .download-panel{
+    position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center;overflow:hidden;
+    padding:clamp(28px,4.4vw,64px);border-radius:clamp(28px,3.4vw,44px);
+    background:linear-gradient(160deg,rgba(255,255,255,.078),rgba(255,255,255,.02) 46%,rgba(255,143,0,.055));
+    border:1px solid rgba(255,255,255,.11);box-shadow:0 60px 130px -70px rgba(255,143,0,.4);
+  }
+  .download-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 92% at 100% 50%,rgba(255,143,0,.2),transparent 64%),radial-gradient(52% 64% at 0% 0%,rgba(143,243,255,.085),transparent 70%)}
+  .download-panel > *{position:relative}
+  .download-copy .h2{font-size:clamp(32px,4vw,56px)}
+  .download-copy > p{margin:22px 0 0;max-width:460px;color:var(--muted);font-size:clamp(16px,1.3vw,17.5px);line-height:1.64}
+  .waitlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:490px}
+  .waitlist input{
+    flex:1 1 210px;min-width:0;min-height:58px;padding:0 22px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.15);background:rgba(5,6,13,.58);color:var(--ink);
+    font-family:var(--body);font-size:15.5px;font-weight:500;outline:none;
+    transition:border-color .25s,box-shadow .25s;
+  }
+  .waitlist input::placeholder{color:rgba(245,243,239,.42)}
+  .waitlist input:focus{border-color:rgba(255,193,7,.68);box-shadow:0 0 0 4px rgba(255,143,0,.16)}
+  .waitlist .btn{flex:0 0 auto}
+  .form-note{margin:14px 0 0;max-width:450px;font-size:13px;line-height:1.55;color:var(--faint)}
+  .form-status{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--amber-hi);min-height:0}
+  .form-status:empty{margin:0}
+  .store-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .store-pill{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:8px 20px;border-radius:17px;border:1px solid rgba(255,255,255,.12);background:rgba(5,6,13,.46);cursor:default;user-select:none}
+  .store-pill svg{width:22px;height:22px;color:var(--ink);flex:none}
+  .store-pill b{display:block;font-size:14.5px;font-weight:600;line-height:1.15;color:var(--ink)}
+  .store-pill small{display:block;margin-top:3px;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .neon-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:220px;padding:10px 4px}
+  .neon-stage::before{content:"";position:absolute;inset:8% 2%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,143,0,.24),rgba(143,243,255,.09) 55%,transparent 76%);filter:blur(22px);pointer-events:none}
+  .neon-stage img{position:relative;width:min(100%,470px);height:auto;filter:brightness(1.28) saturate(1.35) drop-shadow(0 0 22px rgba(143,243,255,.38)) drop-shadow(0 0 34px rgba(255,160,40,.28));animation:neonFloat 7.5s ease-in-out infinite}
+  .neon-stage figcaption{position:relative;margin-top:10px;font-size:12.5px;letter-spacing:.06em;color:var(--faint);text-align:center}
+  @keyframes neonFloat{50%{transform:translateY(-8px) rotate(-.7deg)}}
+
+  /* Footer */
+  .footer{position:relative;padding:clamp(56px,7vw,88px) 0 34px;background:#04050b;border-top:1px solid var(--line)}
+  .footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1fr);gap:36px}
+  .footer-brand .brand{margin-bottom:16px}
+  .footer-brand p{margin:0;max-width:300px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .footer-brand .tagline{margin-top:14px;font-family:var(--display);font-weight:640;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+  .footer-brand .tagline em{font-style:normal;color:var(--amber-hi)}
+  .footer h2{margin:0 0 16px;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .footer li{font-size:14.5px;color:var(--muted);line-height:1.5}
+  .footer a{color:var(--muted);text-decoration:none;transition:color .2s}
+  .footer a:hover{color:var(--amber-hi)}
+  .footer .soon{color:var(--faint)}
+  .footer-privacy{margin-top:46px;padding:20px 24px;border-radius:20px;border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.025);color:var(--faint);font-size:13.5px;line-height:1.68}
+  .footer-privacy b{color:var(--muted);font-weight:600}
+  .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:26px;font-size:13px;color:var(--faint)}
+  .footer-bottom a{color:var(--faint)}
+  .footer-bottom a:hover{color:var(--amber-hi)}
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width:1040px){
+    .game-card,.game-card:nth-child(n+5){grid-column:span 6}
+    .game-card:last-child{grid-column:4 / span 6}
+    .why-grid{grid-template-columns:1fr;gap:44px}
+    .why-intro .lead{max-width:520px}
+  }
+  @media (max-width:880px){
+    .nav-links{display:none}
+    .sec-head{grid-template-columns:1fr;align-items:start}
+    .sec-head .lead{max-width:520px}
+    .steps{grid-template-columns:1fr}
+    .step{padding:34px 0 26px}
+    .step + .step{padding-left:0;padding-right:0;border-left:0;border-top:1px solid var(--line)}
+    .step + .step::before{left:0}
+    .step p{max-width:460px}
+    .download-panel{grid-template-columns:1fr}
+    .neon-stage{order:-1;min-height:0;padding:4px 0 10px}
+    .neon-stage img{width:min(100%,380px)}
+    .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+    .footer-brand{grid-column:1 / -1}
+  }
+  @media (max-width:860px){
+    :root{--nav-h:62px}
+    .hero{justify-content:flex-end;padding:calc(41svh + 6px) 0 72px}
+    .hero::before{background:none}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:74%;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(5,6,13,.8) 34%,rgba(5,6,13,.975) 60%,#05060d 100%)}
+    .hero-copy{max-width:none}
+    .hero h1{font-size:clamp(44px,12vw,76px);margin-top:14px}
+    .hero-sub{margin-top:14px;max-width:460px;font-size:15.5px;line-height:1.52}
+    .cta-row{margin-top:20px;gap:8px;flex-wrap:nowrap}
+    .cta-row .btn{min-height:52px;padding:0 16px;font-size:14.5px;gap:7px;flex:1 1 0;min-width:0}
+    .cta-row .btn-primary{padding:0 14px}
+    .hero-micro{margin-top:14px;font-size:13px;gap:6px 14px}
+    .hero-foot{bottom:12px}
+    .hero-foot-inner{justify-content:center}
+    .cue{display:none}
+    .hint{font-size:12px;padding:7px 13px}
+    .brand{font-size:18.5px}
+    .brand img{width:30px;height:30px}
+    .btn{min-height:54px;padding:0 22px;font-size:15.5px}
+    .waitlist .btn{flex:1 1 100%}
+    .feature-list{grid-template-columns:1fr}
+    .feature,.feature:nth-child(even){padding:28px 0;border-left:0}
+    .feature:last-child{border-bottom:0}
+    .manifesto-body{margin-left:0}
+    .fallback-inner{transform:translateY(-24vh)}
+    .fallback img{width:min(200px,48vw)}
+  }
+  @media (max-width:620px){
+    :root{--wrap:calc(100% - 36px)}
+    .game-card,.game-card:nth-child(n+5),.game-card:last-child{grid-column:span 12}
+    .game-card{padding:12px 12px 20px}
+    .games-grid{gap:18px}
+    .footer-grid{grid-template-columns:1fr;gap:30px}
+    .download-panel{padding:26px 20px 28px}
+    .nav-cta{padding:0 15px;font-size:13.5px;min-height:38px}
+    .form-note{font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    html.js .reveal{opacity:1;transform:none}
+    html.gsap-ready .manifesto-quote .w{opacity:1}
+    .marquee{-webkit-mask-image:none;mask-image:none}
+    .marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+    .marquee-list{flex-wrap:wrap;justify-content:center;row-gap:12px;padding-right:0;gap:18px 30px}
+    .marquee-list[aria-hidden="true"]{display:none}
+  }
+  @media (prefers-reduced-motion:reduce) and (min-width:861px){
+    .hero-copy > *{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Fixed 3D stage (behind hero copy; covered by the sheet as you scroll) -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="stage-vignette"></div>
+  <div class="fallback" id="fallback">
+    <div class="fallback-inner">
+      <img src="assets/logo-dark.png" alt="" width="192" height="186" loading="eager">
+      <p>One bell. Every <em>wake-up.</em></p>
+    </div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="SnoozeQuest — home">
+      <img src="assets/logo-dark.png" alt="" width="34" height="34">
+      <span>Snooze<em>Quest</em></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#why">Why it works</a></li>
+        <li><a href="#manifesto">Manifesto</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#download">Get the app</a>
+  </div>
+  <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="pill"><i aria-hidden="true"></i>Coming soon · Android &amp; iOS</p>
+        <h1 id="hero-title">
+          <span class="line"><span>One bell.</span></span>
+          <span class="line"><span>Every</span></span>
+          <span class="line"><span class="hl">wake-up.</span></span>
+        </h1>
+        <p class="hero-sub">Seven quick games stand between you and the snooze button. Solve one, the puzzle seats, the buzzing stops — and you’re actually awake.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">Get early access <span class="arr" aria-hidden="true">→</span></a>
+          <button class="btn btn-ghost" id="ringBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            Ring the bell
+          </button>
+        </div>
+        <ul class="hero-micro" aria-label="Good to know">
+          <li>Free</li>
+          <li>No account needed</li>
+          <li>Works offline</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="hero-foot-inner">
+        <span class="hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+          <span><b>Drag</b> to spin · <b>Tap a bell</b> to ring it</span>
+        </span>
+        <a class="cue" href="#how" aria-label="Scroll to how it works">Scroll <i aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet: everything below scrolls over the fixed 3D stage -->
+  <div class="sheet">
+
+    <!-- ============================ MARQUEE ============================ -->
+    <div class="marquee" role="region" aria-label="Games in SnoozeQuest">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li style="--dot:#9575cd">Today’s Wordle</li>
+          <li style="--dot:#4fc3f7">Flappy Ball</li>
+          <li style="--dot:#aed581">Reflex Tap</li>
+          <li style="--dot:#4db6ac">Mini Sudoku</li>
+          <li style="--dot:#ff8a65">Word Chains</li>
+          <li style="--dot:#f06292">Geo Quiz</li>
+          <li style="--dot:#66bb6a">Hunter Word Guesser</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li style="--dot:#9575cd">Today’s Wordle</li>
+          <li style="--dot:#4fc3f7">Flappy Ball</li>
+          <li style="--dot:#aed581">Reflex Tap</li>
+          <li style="--dot:#4db6ac">Mini Sudoku</li>
+          <li style="--dot:#ff8a65">Word Chains</li>
+          <li style="--dot:#f06292">Geo Quiz</li>
+          <li style="--dot:#66bb6a">Hunter Word Guesser</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================ HOW IT WORKS ============================ -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="reveal">
+            <p class="tag">How it works</p>
+            <h2 class="h2" id="how-title">From dead asleep to <span class="hl">actually awake</span>, in three steps.</h2>
+          </div>
+          <p class="lead reveal" style="--d:120ms">No snooze marathons. No guilt. Just a small challenge that gets your brain online before your feet hit the floor.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Set the alarm</h3>
+            <p>Pick your time, choose a game, and decide how hard the morning should be. It takes about ten seconds.</p>
+          </div>
+          <div class="step reveal" style="--d:120ms">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>The bell rings</h3>
+            <p>A quick game appears in front of the twin-bell clock. The alarm keeps ringing until it’s solved — no half-asleep swiping.</p>
+          </div>
+          <div class="step reveal" style="--d:240ms">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Solve it, earn your snooze</h3>
+            <p>Clear the game, seat the puzzle, and the bell goes quiet. Those five extra minutes become a choice you make awake.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GAMES ============================ -->
+    <section class="section games" id="games" aria-labelledby="games-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="reveal">
+            <p class="tag">Seven games</p>
+            <h2 class="h2" id="games-title">One for every kind of <span class="hl">morning brain.</span></h2>
+          </div>
+          <p class="lead reveal" style="--d:120ms">Word puzzles, reflex tests, a geography quiz and one very persistent balloon. Pick the game — and the difficulty — for each alarm.</p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card reveal" style="--accent:#9575cd">
+            <div class="game-thumb"><img src="assets/game-wordle.jpg" width="540" height="862" loading="lazy" alt="Today’s Wordle game screen: six rows of glass letter tiles above a dark glass keyboard with an amber dawn glow."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Word</span><span>01</span></div>
+              <h3>Today’s Wordle</h3>
+              <p>Guess today’s shared word — or any word — in six tries.</p>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--accent:#4fc3f7;--d:80ms">
+            <div class="game-thumb"><img src="assets/game-flappy.jpg" width="540" height="862" loading="lazy" alt="Flappy Ball game screen: a small red ball with a ribbon mid-flap between neon city towers at dusk."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Arcade</span><span>02</span></div>
+              <h3>Flappy Ball</h3>
+              <p>Tap to fly, dodge the pipes, hit your score target.</p>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--accent:#aed581;--d:160ms">
+            <div class="game-thumb"><img src="assets/game-reflex.jpg" width="540" height="862" loading="lazy" alt="Reflex Tap game screen: a glossy lime balloon on a string in front of a purple night sky with stars."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Reflex</span><span>03</span></div>
+              <h3>Reflex Tap</h3>
+              <p>Tap the target as it appears — quick and sharp.</p>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--accent:#4db6ac;--d:240ms">
+            <div class="game-thumb"><img src="assets/game-sudoku.jpg" width="540" height="862" loading="lazy" alt="Mini Sudoku game screen: a raised 4×4 glass grid and chunky number keys on a dark teal stage."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Logic</span><span>04</span></div>
+              <h3>Mini Sudoku</h3>
+              <p>Fill the small grid so every row, column, and box is complete.</p>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--accent:#f06292">
+            <div class="game-thumb"><img src="assets/game-geo.jpg" width="540" height="862" loading="lazy" alt="Geo Quiz game screen: a wireframe globe above the question ‘What is the capital of India?’ with four answer buttons."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Geography</span><span>05</span></div>
+              <h3>Geo Quiz</h3>
+              <p>Answer flags, capitals, and outlines to pass.</p>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--accent:#ff8a65;--d:80ms">
+            <div class="game-thumb"><img src="assets/game-chains.jpg" width="540" height="862" loading="lazy" alt="Word Chains game screen: the word CRANE in a glowing chain slot above a compact letter keyboard on a dark forge backdrop."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Word</span><span>06</span></div>
+              <h3>Word Chains</h3>
+              <p>Chain words end-to-end to reach the target.</p>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--accent:#66bb6a;--d:160ms">
+            <div class="game-thumb"><img src="assets/game-guesser.jpg" width="540" height="862" loading="lazy" alt="Hunter Word Guesser game screen: a glowing lantern hanging over a moonlit forest silhouette with letter slots and a keyboard below."></div>
+            <div class="game-info">
+              <div class="game-top"><span class="gdot">Word</span><span>07</span></div>
+              <h3>Hunter Word Guesser</h3>
+              <p>Solve the hidden word before the hunter closes in.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="games-foot reveal">All seven games run on your device — no signal, no loading spinner at 6 a.m.</p>
+      </div>
+    </section>
+
+    <!-- ============================ WHY IT WORKS ============================ -->
+    <section class="section why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="why-grid">
+          <div class="why-intro reveal">
+            <p class="tag">Why it works</p>
+            <h2 class="h2" id="why-title">Designed to wake you up, not <span class="hl">wind you up.</span></h2>
+            <p class="lead">Most alarms are built to be silenced. SnoozeQuest is built to be beaten — with small, fair puzzles that get your brain going before your feet have to.</p>
+            <div class="alarm-card" aria-hidden="true">
+              <div>
+                <div class="alarm-time">06:30 <span>AM</span></div>
+                <p class="alarm-sub">Weekdays · Today’s Wordle · Hard</p>
+              </div>
+              <span class="alarm-toggle"></span>
+            </div>
+            <p class="alarm-caption">An alarm you set the night before — and actually want to beat.</p>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature reveal">
+              <div class="feature-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 8.8A16 16 0 0 1 8 5.6"/><path d="M5 12.2a11 11 0 0 1 4.2-2.4"/><path d="M8.6 15.6a5.5 5.5 0 0 1 6.8 0"/><path d="M14.6 5.6A16 16 0 0 1 22 8.8"/><path d="M18.4 11a11 11 0 0 0-3.6-1.9"/><circle cx="12" cy="19.4" r=".9" fill="currentColor" stroke="none"/><path d="M3 3l18 18"/></svg>
+              </div>
+              <h3>Offline-first</h3>
+              <p>Every game and alarm runs on your device. No signal, no server, no spinner at 6 a.m. The alarm never waits on the network.</p>
+            </div>
+            <div class="feature reveal" style="--d:100ms">
+              <div class="feature-ico cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.8 1.9 6.3 1.9 6.3H4.1S6 14 6 9.2Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/><path d="M12 3.2V2"/></svg>
+              </div>
+              <h3>Earn your snooze</h3>
+              <p>Solve the challenge and the bell quietens. Snooze goes back to being something you choose awake, not a reflex.</p>
+            </div>
+            <div class="feature reveal" style="--d:160ms">
+              <div class="feature-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 17.5l5.6-5.6 4 4L21 7.5"/><path d="M15 7.5h6v6"/></svg>
+              </div>
+              <h3>Streaks that mean something</h3>
+              <p>Every solved morning adds to your streak. Miss a day and it resets — no guilt trips, no lectures, just a number worth protecting.</p>
+            </div>
+            <div class="feature reveal" style="--d:240ms">
+              <div class="feature-ico cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l7.5 3v6c0 4.7-3.1 7.8-7.5 9.3C7.6 19.8 4.5 16.7 4.5 12V6z"/><path d="M9 12.2l2.1 2.1 4-4.2"/></svg>
+              </div>
+              <h3>No account needed</h3>
+              <p>Open the app, set a time, go to sleep. An account is optional — only if you ever want sync or leaderboards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MANIFESTO ============================ -->
+    <section class="section manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="wrap">
+        <p class="tag reveal">Manifesto</p>
+        <h2 class="manifesto-quote" id="manifesto-title">
+          <span class="w em">Snoozing</span> <span class="w em">isn’t</span> <span class="w em">a</span> <span class="w em">character</span> <span class="w em">flaw.</span>
+          <span class="w dim">It’s</span> <span class="w dim">what</span> <span class="w dim">happens</span> <span class="w dim">when</span> <span class="w dim">waking</span> <span class="w dim">up</span> <span class="w dim">asks</span> <span class="w dim">nothing</span> <span class="w dim">of</span> <span class="w dim">you.</span>
+        </h2>
+        <p class="manifesto-body reveal">So we put seven small, fair games between the buzzer and the snooze button. Nothing punishing. Nothing that needs the internet. Just enough of a nudge to get your brain online before your feet hit the floor.</p>
+        <p class="manifesto-sign reveal" style="--d:120ms">Built for the 6 a.m. version of you.</p>
+      </div>
+    </section>
+
+    <!-- ============================ DOWNLOAD / WAITLIST ============================ -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="download-panel reveal">
+          <div class="download-copy">
+            <p class="tag">Early access</p>
+            <h2 class="h2" id="download-title">Be first when the <span class="hl">bell rings.</span></h2>
+            <p>SnoozeQuest isn’t on the app stores yet. Leave your email and we’ll send one message the day it lands — nothing else, ever.</p>
+
+            <form class="waitlist" id="waitlist" novalidate>
+              <label class="sr-only" for="waitlist-email">Email address</label>
+              <input id="waitlist-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+              <button class="btn btn-primary" type="submit">Notify me <span class="arr" aria-hidden="true">→</span></button>
+            </form>
+            <p class="form-note">This is a static page: the form opens your mail app with a pre-filled message. No address is stored here.</p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+            <div class="store-row" aria-label="Store availability">
+              <a class="store-pill" href="https://play.google.com/store/apps/details?id=app.snoozequest" target="_blank" rel="noopener" aria-label="SnoozeQuest on Google Play — coming soon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="9.5" width="12" height="10.5" rx="2.4"/><path d="M8.5 9.5L7 6.2l2 1"/><path d="M15.5 9.5L17 6.2l-2 1"/><circle cx="9.6" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="14.4" cy="14" r=".9" fill="currentColor" stroke="none"/><path d="M4 12.5v4.5M20 12.5v4.5"/></svg>
+                <span><b>Android</b><small>Coming soon on Google Play</small></span>
+              </a>
+              <a class="store-pill" href="https://apps.apple.com/search?term=SnoozeQuest" target="_blank" rel="noopener" aria-label="SnoozeQuest on the App Store — coming soon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.4 18.4h3.2"/></svg>
+                <span><b>iOS</b><small>Coming soon on the App Store</small></span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="neon-stage">
+            <img src="assets/header-dark.png" width="800" height="180" loading="lazy" alt="SnoozeQuest neon logo: a cyan bell with an amber puzzle piece, the word Snooze in cyan and Quest in amber with the Q tail rising into sunrise rays.">
+            <figcaption>Bell, puzzle, sunrise Q — lit for early mornings.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div><!-- /.sheet -->
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="SnoozeQuest — back to top">
+          <img src="assets/logo-dark.png" alt="" width="38" height="38">
+          <span>Snooze<em>Quest</em></span>
+        </a>
+        <p>An alarm clock with seven quick games between you and the snooze button.</p>
+        <p class="tagline">One bell. Every <em>wake-up.</em></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#why">Why it works</a></li>
+          <li><a href="#manifesto">Manifesto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get the app</h2>
+        <ul>
+          <li><a href="#download">Early access</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=app.snoozequest" target="_blank" rel="noopener">Android — coming soon on Google Play</a></li>
+          <li><a href="https://apps.apple.com/search?term=SnoozeQuest" target="_blank" rel="noopener">iOS — coming soon on the App Store</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say hello</h2>
+        <ul>
+          <li><a href="mailto:hello@snoozequest.kartavyeah.com">hello@snoozequest.kartavyeah.com</a></li>
+          <li><span class="soon">Press &amp; early access: same inbox.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-privacy"><b>Privacy, plainly:</b> this page sets no cookies, runs no analytics and carries no trackers. It loads fonts from Google Fonts and Three.js + GSAP from jsDelivr, which see your IP address like any CDN request. SnoozeQuest the app is offline-first: your alarms and games live on your device. <a href="privacy.html">Read the privacy policy</a> · <a href="#download">See early access ↑</a></p>
+
+    <div class="footer-bottom">
+      <span>© 2026 SnoozeQuest. Made for mornings.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <style>
+    html.js .reveal{opacity:1!important;transform:none!important}
+    .stage{display:none}
+    .hero{background:radial-gradient(800px 560px at 64% 60%, rgba(255,143,0,.22), transparent 64%), radial-gradient(1280px 900px at 50% 28%, #1c2036 0%, #0b0e1a 54%, #05060d 100%)}
+  </style>
+</noscript>
+
+<!-- ============================================================
+     UI behaviour (classic script — works even if CDN modules fail)
+     ============================================================ -->
+<script>
+(function () {
+  var root = document.documentElement;
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('navProgress');
+  var ticking = false;
+
+  function onScroll() {
+    var y = window.pageYOffset || root.scrollTop || 0;
+    if (nav) nav.classList.toggle('scrolled', y > 24);
+    if (bar) {
+      var max = root.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* Scroll reveals (progressive enhancement; GSAP handles scroll-scrubbed bits) */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && reveals.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* Waitlist: static page, so compose a mailto: draft. Nothing is stored or sent from here. */
+  var form = document.getElementById('waitlist');
+  var status = document.getElementById('formStatus');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      if (!input) return;
+      var value = (input.value || '').trim();
+      if (!value || (input.checkValidity && !input.checkValidity())) {
+        if (status) status.textContent = 'Please enter a valid email address first.';
+        if (input.reportValidity) input.reportValidity();
+        input.focus();
+        return;
+      }
+      var to = 'hello@snoozequest.kartavyeah.com';
+      var subject = 'SnoozeQuest early access';
+      var body = 'Hi SnoozeQuest,\n\nPlease let me know when SnoozeQuest is out.\n\nEmail: ' + value + '\n';
+      if (status) status.textContent = 'Opening your mail app… if nothing happens, email ' + to + ' with the subject “' + subject + '”.';
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
+
+  /* If the WebGL module never boots (CDN blocked / no WebGL), show the static fallback. */
+  window.__sqHeroReady = false;
+  window.setTimeout(function () {
+    if (!window.__sqHeroReady) root.classList.add('no-webgl');
+  }, 8000);
+})();
+</script>
+
+<!-- GSAP + ScrollTrigger (scroll choreography; page works without them) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<!-- ============================================================
+     HERO — procedural Three.js twin-bell alarm clock
+     ============================================================ -->
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const root = document.documentElement;
+const stage = document.getElementById('stage');
+const heroEl = document.querySelector('.hero');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.__sqHeroReady = true;
+
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  if (!renderer || !renderer.getContext()) throw new Error('WebGL context unavailable');
+} catch (err) {
+  renderer = null;
+  root.classList.add('no-webgl');
+  console.warn('[SnoozeQuest] WebGL unavailable — static fallback shown.', err);
+}
+if (renderer) boot(renderer);
+
+function boot(renderer) {
+  const canvas = renderer.domElement;
+  canvas.setAttribute('aria-hidden', 'true');
+  stage.insertBefore(canvas, stage.firstChild);
+
+  /* ---------------- renderer ---------------- */
+  let vw = window.innerWidth, vh = window.innerHeight;
+  let stacked = vw <= 860;
+  const dprCap = () => (stacked ? 1.25 : 1.75);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap()));
+  renderer.setSize(vw, vh, false);
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  /* ---------------- scene + camera ---------------- */
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0b0e1a, 19, 50);
+  const camera = new THREE.PerspectiveCamera(34, vw / vh, 0.1, 200);
+  const TAN_HALF_FOV = Math.tan(THREE.MathUtils.degToRad(34 / 2));
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = envRT.texture;
+  pmrem.dispose();
+
+  /* ---------------- lights: warm key, cyan rim, amber fill ---------------- */
+  const key = new THREE.SpotLight(0xfff1e0, 300, 0, 0.46, 0.9, 2);
+  key.position.set(4.6, 8.2, 6.5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(stacked ? 1024 : 2048, stacked ? 1024 : 2048);
+  key.shadow.bias = -0.0002;
+  key.shadow.camera.near = 4;
+  key.shadow.camera.far = 30;
+  key.target.position.set(0.4, -0.2, 0);
+  scene.add(key, key.target);
+
+  const rim = new THREE.DirectionalLight(0x8ff3ff, 2.9);
+  rim.position.set(-7, 3.6, -4.5);
+  scene.add(rim);
+
+  const fill = new THREE.PointLight(0xffb45e, 24, 0, 2);
+  fill.position.set(-5.5, -0.4, 6);
+  scene.add(fill);
+
+  const hemi = new THREE.HemisphereLight(0x39406a, 0x0a0a10, 0.6);
+  scene.add(hemi);
+
+  /* ---------------- helpers ---------------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeTexture(w, h, draw, srgb) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c);
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    return t;
+  }
+  function radialTexture(stops) {
+    return makeTexture(128, 128, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      stops.forEach(s => g.addColorStop(s[0], s[1]));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }, true);
+  }
+
+  /* ---------------- procedural textures ---------------- */
+  const brushed = makeTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 0, w, h);
+    const r = mulberry32(11);
+    for (let i = 0; i < 2600; i++) {
+      const y = r() * h, v = 105 + ((r() * 70) | 0);
+      ctx.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',.5)';
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y + (r() - .5) * 3); ctx.stroke();
+    }
+  }, false);
+  brushed.wrapS = brushed.wrapT = THREE.RepeatWrapping;
+  brushed.repeat.set(2, 1);
+
+  const enamelGrain = makeTexture(512, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#7d7d7d'; ctx.fillRect(0, 0, w, h);
+    const r = mulberry32(23);
+    for (let i = 0; i < 9000; i++) {
+      const v = 100 + ((r() * 60) | 0);
+      ctx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',.55)';
+      ctx.fillRect(r() * w, r() * h, 2.2, 1.1);
+    }
+  }, false);
+  enamelGrain.wrapS = enamelGrain.wrapT = THREE.RepeatWrapping;
+  enamelGrain.repeat.set(5, 2);
+
+  const starTex = radialTexture([[0, 'rgba(255,255,255,1)'], [0.35, 'rgba(255,255,255,.85)'], [1, 'rgba(255,255,255,0)']]);
+  const sunTex = radialTexture([
+    [0, 'rgba(255,246,220,1)'], [0.12, 'rgba(255,214,130,.92)'], [0.3, 'rgba(255,165,60,.52)'],
+    [0.55, 'rgba(255,130,30,.2)'], [0.8, 'rgba(255,110,20,.06)'], [1, 'rgba(255,110,20,0)']
+  ]);
+  const coolTex = radialTexture([[0, 'rgba(150,225,255,.8)'], [0.45, 'rgba(110,180,255,.25)'], [1, 'rgba(90,140,255,0)']]);
+  const emberTex = radialTexture([[0, 'rgba(255,236,190,1)'], [0.3, 'rgba(255,180,80,.85)'], [0.7, 'rgba(255,130,30,.25)'], [1, 'rgba(255,120,20,0)']]);
+  const blobTex = makeTexture(256, 256, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    g.addColorStop(0, 'rgba(0,0,0,.92)'); g.addColorStop(0.5, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }, true);
+
+  /* ---------------- materials (indigo enamel / steel / amber puzzle) ---------------- */
+  const enamel = new THREE.MeshPhysicalMaterial({
+    color: 0x25357f, roughness: 0.42, metalness: 0,
+    clearcoat: 1, clearcoatRoughness: 0.16, roughnessMap: enamelGrain, envMapIntensity: 0.5
+  });
+  const steel = new THREE.MeshStandardMaterial({ color: 0xd9dde3, metalness: 1, roughness: 0.32, roughnessMap: brushed, envMapIntensity: 1.25 });
+  const steelPolished = new THREE.MeshStandardMaterial({ color: 0xf2f4f7, metalness: 1, roughness: 0.14, envMapIntensity: 1.45 });
+  const steelDark = new THREE.MeshStandardMaterial({ color: 0x8b919b, metalness: 1, roughness: 0.46, roughnessMap: brushed, envMapIntensity: 0.95 });
+  const amberMat = new THREE.MeshPhysicalMaterial({
+    color: 0xef7a06, roughness: 0.4, metalness: 0, clearcoat: 0.9, clearcoatRoughness: 0.22,
+    envMapIntensity: 0.72, emissive: 0xff8f00, emissiveIntensity: 0.02
+  });
+  const amberEdge = new THREE.MeshPhysicalMaterial({
+    color: 0xff9c24, roughness: 0.44, metalness: 0, clearcoat: 0.55, envMapIntensity: 0.62,
+    emissive: 0xff8f00, emissiveIntensity: 0.02
+  });
+  const darkInside = new THREE.MeshStandardMaterial({ color: 0x11131c, roughness: 0.85, metalness: 0.2 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x070912, roughness: 0.95, metalness: 0 });
+
+  /* ---------------- world root groups ---------------- */
+  const world = new THREE.Group();
+  scene.add(world);
+  const backdrop = new THREE.Group();      /* skyline + sky objects (shifted separately on mobile) */
+  const front = new THREE.Group();         /* clock + its ground shadow */
+  world.add(backdrop, front);
+
+  /* ---------------- sky: stars, sun glow, cool haze ---------------- */
+  const starGroup = new THREE.Group();
+  backdrop.add(starGroup);
+  (function buildStars() {
+    const r = mulberry32(77);
+    const layers = [
+      { count: stacked ? 240 : 460, size: stacked ? 0.11 : 0.12, opacity: 0.78, spread: 46 },
+      { count: stacked ? 70 : 140, size: stacked ? 0.2 : 0.21, opacity: 0.92, spread: 44 }
+    ];
+    const tints = [[1, 1, 1], [0.78, 0.94, 1], [1, 0.86, 0.62], [0.86, 0.84, 1]];
+    layers.forEach((layer) => {
+      const pos = new Float32Array(layer.count * 3);
+      const col = new Float32Array(layer.count * 3);
+      for (let i = 0; i < layer.count; i++) {
+        pos[i * 3] = (r() - 0.5) * layer.spread * 2;
+        pos[i * 3 + 1] = -3.5 + Math.pow(r(), 0.8) * 27;
+        pos[i * 3 + 2] = -20 - r() * 24;
+        const tint = tints[(r() * tints.length) | 0];
+        const b = 0.55 + r() * 0.45;
+        col[i * 3] = tint[0] * b; col[i * 3 + 1] = tint[1] * b; col[i * 3 + 2] = tint[2] * b;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.PointsMaterial({
+        map: starTex, size: layer.size, sizeAttenuation: true, transparent: true, opacity: layer.opacity,
+        vertexColors: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false
+      });
+      const pts = new THREE.Points(geo, mat);
+      pts.userData.baseOpacity = layer.opacity;
+      starGroup.add(pts);
+    });
+  })();
+
+  const sun = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: sunTex, transparent: true, opacity: 0.84, blending: THREE.AdditiveBlending,
+    depthWrite: false, fog: false, toneMapped: false
+  }));
+  sun.position.set(3.2, -3.2, -30);
+  sun.scale.set(31, 31, 1);
+  backdrop.add(sun);
+
+  const cool = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: coolTex, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending,
+    depthWrite: false, fog: false, toneMapped: false
+  }));
+  cool.position.set(-7.5, 3.4, -33);
+  cool.scale.set(20, 20, 1);
+  backdrop.add(cool);
+
+  /* ---------------- dawn city skyline ---------------- */
+  const beacons = [];
+  (function buildCity() {
+    const r = mulberry32(20261222);
+    const warm = ['#ffcf7a', '#ffb454', '#ff9a3c', '#ffe2a6', '#ffc46b', '#ffd9a0'];
+    const coolW = ['#9fe6ff', '#cfe4ff', '#7fd4f0'];
+    const facadeCache = [];
+    function facade(cols, rows, lit, seed) {
+      const rr = mulberry32(seed);
+      return makeTexture(192, 384, (ctx, w, h) => {
+        ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, w, h);
+        const cw = w / cols, ch = h / rows;
+        const ww = cw * 0.44, wh = ch * 0.46;
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const px = x * cw + (cw - ww) / 2, py = y * ch + (ch - wh) / 2;
+            const roll = rr();
+            if (roll < lit) {
+              const isCool = rr() < 0.14;
+              ctx.fillStyle = isCool ? coolW[(rr() * coolW.length) | 0] : warm[(rr() * warm.length) | 0];
+              ctx.globalAlpha = 0.5 + rr() * 0.5;
+              ctx.fillRect(px, py, ww, wh);
+              if (rr() < 0.2) { ctx.globalAlpha = 0.16; ctx.fillRect(px - ww * 0.4, py - wh * 0.35, ww * 1.8, wh * 1.7); }
+              ctx.globalAlpha = 1;
+            } else if (roll < lit + 0.16) {
+              ctx.fillStyle = 'rgba(160,190,255,.07)';
+              ctx.fillRect(px, py, ww, wh);
+            }
+          }
+        }
+      }, true);
+    }
+    const specs = [
+      [9, 20, 0.26, 101], [10, 24, 0.2, 202], [8, 18, 0.32, 303],
+      [11, 26, 0.18, 404], [9, 22, 0.28, 505], [10, 19, 0.24, 606], [8, 16, 0.3, 707]
+    ];
+    specs.forEach(s => {
+      const tex = facade(s[0], s[1], s[2], s[3]);
+      facadeCache.push(new THREE.MeshStandardMaterial({
+        color: 0x05070f, roughness: 0.95, metalness: 0,
+        emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.92
+      }));
+    });
+
+    const city = new THREE.Group();
+    city.name = 'city';
+    const rows = stacked ? [
+      { z: -30, baseY: -12.2, hMin: 2.8, hMax: 6.6, wMin: 0.95, wMax: 1.8, spread: 30, step: 1.9, depth: 1.8 },
+      { z: -21, baseY: -10.2, hMin: 2.2, hMax: 5.4, wMin: 0.9, wMax: 1.7, spread: 24, step: 2.0, depth: 1.8 },
+      { z: -14, baseY: -8.0, hMin: 1.5, hMax: 3.8, wMin: 0.85, wMax: 1.6, spread: 18, step: 2.1, depth: 1.6 }
+    ] : [
+      { z: -30, baseY: -12.4, hMin: 3.2, hMax: 7.8, wMin: 0.95, wMax: 1.9, spread: 36, step: 1.85, depth: 2.0 },
+      { z: -21, baseY: -10.2, hMin: 2.6, hMax: 6.2, wMin: 0.9, wMax: 1.8, spread: 27, step: 1.95, depth: 2.0 },
+      { z: -14, baseY: -8.0, hMin: 1.8, hMax: 4.3, wMin: 0.85, wMax: 1.7, spread: 20, step: 2.05, depth: 1.8 }
+    ];
+    rows.forEach((row, ri) => {
+      const n = Math.floor((row.spread * 2) / row.step);
+      for (let i = 0; i <= n; i++) {
+        if (r() < 0.12) continue;
+        const x = -row.spread + i * row.step + (r() - 0.5) * row.step * 0.5;
+        let h = row.hMin + Math.pow(r(), 1.7) * (row.hMax - row.hMin);
+        if (ri === 0 && r() < 0.1) h = row.hMax * (0.86 + r() * 0.14);
+        const w = row.wMin + r() * (row.wMax - row.wMin);
+        const d = row.depth * (0.75 + r() * 0.5);
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const mat = facadeCache[(r() * facadeCache.length) | 0];
+        const b = new THREE.Mesh(geo, mat);
+        b.position.set(x, row.baseY + h / 2, row.z - r() * 1.6);
+        city.add(b);
+        /* rooftop crown + mast on some tall towers for a richer silhouette */
+        if (h > row.hMin + (row.hMax - row.hMin) * 0.62) {
+          const capH = 0.32 + r() * 0.4;
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 0.5, capH, d * 0.5), roofMat);
+          cap.position.set(x, row.baseY + h + capH / 2, b.position.z);
+          city.add(cap);
+          if (ri === 0 && r() < 0.35) {
+            const mastH = 0.9 + r() * 0.6;
+            const mast = new THREE.Mesh(new THREE.BoxGeometry(0.06, mastH, 0.06), roofMat);
+            mast.position.set(x, row.baseY + h + capH + mastH / 2, b.position.z);
+            city.add(mast);
+            if (beacons.length < 2) {
+              const beacon = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: emberTex, color: 0xff5a5a, transparent: true, opacity: 0.9,
+                blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false
+              }));
+              beacon.position.set(x, row.baseY + h + capH + mastH + 0.05, b.position.z + 0.2);
+              beacon.scale.set(0.45, 0.45, 1);
+              beacon.userData.phase = beacons.length * 2.1;
+              city.add(beacon);
+              beacons.push(beacon);
+            }
+          }
+        }
+      }
+    });
+    city.scale.set(stacked ? 0.5 : 1, stacked ? 0.86 : 1, 1);
+    city.position.y = stacked ? -0.9 : 0;
+    backdrop.add(city);
+    backdrop.userData.city = city;
+  })();
+
+  /* ---------------- the twin-bell alarm clock ---------------- */
+  const tilt = new THREE.Group();   /* drag rotation with inertia */
+  const rig = new THREE.Group();    /* idle float + ring shake */
+  tilt.add(rig);
+  front.add(tilt);
+
+  function shadowed(mesh) { mesh.castShadow = true; mesh.receiveShadow = true; return mesh; }
+  function rod(a, b, r, mat) {
+    const d = new THREE.Vector3().subVectors(b, a);
+    const len = d.length();
+    const m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 16), mat));
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    return m;
+  }
+  function extrude(shape, depth, bevel) {
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.85, bevelSegments: 3, curveSegments: 28
+    });
+    geo.translate(0, 0, -depth / 2);
+    return geo;
+  }
+
+  /* dome: lathed, smoothed profile */
+  const domeCtrl = [
+    [1.15, 0.00], [1.15, 0.10], [1.12, 0.28], [1.05, 0.54], [0.93, 0.82],
+    [0.74, 1.07], [0.49, 1.25], [0.23, 1.34], [0.03, 1.36]
+  ].map(p => new THREE.Vector2(p[0], p[1]));
+  const domePts = new THREE.SplineCurve(domeCtrl).getPoints(44);
+  rig.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(domePts, 80), enamel)));
+
+  const innerDisc = new THREE.Mesh(new THREE.CircleGeometry(1.12, 48), darkInside);
+  innerDisc.rotation.x = -Math.PI / 2; innerDisc.position.y = 0.05;
+  rig.add(innerDisc);
+
+  const bottomRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(1.14, 0.072, 20, 80), steelPolished));
+  bottomRim.rotation.x = Math.PI / 2; bottomRim.position.y = 0.05;
+  rig.add(bottomRim);
+
+  /* thin enamel waist band + rivets for a crafted silhouette */
+  const waist = shadowed(new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.022, 12, 80), steelDark));
+  waist.rotation.x = Math.PI / 2; waist.position.y = 0.62;
+  rig.add(waist);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    const rv = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), steelPolished));
+    rv.position.set(Math.cos(a) * 1.025, 0.62, Math.sin(a) * 1.025);
+    rig.add(rv);
+  }
+
+  const topCap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.41, 0.12, 40), steelDark));
+  topCap.position.y = 1.35;
+  rig.add(topCap);
+  const handle = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.052, 16, 64, Math.PI), steelPolished));
+  handle.position.y = 1.4;
+  rig.add(handle);
+
+  /* twin bells on posts */
+  const BELL_BASE = new THREE.Vector3(1.06, 1.99, 0.02);
+  const bells = [];
+  function makeBell(side) {
+    const g = new THREE.Group();
+    const R = 0.5, theta = Math.PI * 0.56;
+    g.add(shadowed(new THREE.Mesh(new THREE.SphereGeometry(R, 48, 26, 0, Math.PI * 2, 0, theta), enamel)));
+    const rimRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(Math.sin(theta) * R, 0.048, 16, 48), steelPolished));
+    rimRing.rotation.x = Math.PI / 2;
+    rimRing.position.y = R * Math.cos(theta);
+    g.add(rimRing);
+    const knob = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 16), steelPolished));
+    knob.position.y = R + 0.02;
+    g.add(knob);
+    /* small clapper peeking under the lip */
+    const clap = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 12), steelDark));
+    clap.position.y = R * Math.cos(theta) - 0.085;
+    g.add(clap);
+    g.position.set(side * BELL_BASE.x, BELL_BASE.y, BELL_BASE.z);
+    g.rotation.z = side * -0.37;
+    rig.add(g);
+    const rec = { group: g, side, baseRot: g.rotation.z, baseY: BELL_BASE.y };
+    bells.push(rec);
+    return rec;
+  }
+  makeBell(-1); makeBell(1);
+  rig.add(rod(new THREE.Vector3(-0.48, 1.2, 0), new THREE.Vector3(-0.99, 1.82, 0), 0.058, steelDark));
+  rig.add(rod(new THREE.Vector3(0.48, 1.2, 0), new THREE.Vector3(0.99, 1.82, 0), 0.058, steelDark));
+
+  /* hammer between the bells */
+  const hammer = new THREE.Group();
+  hammer.position.set(0, 1.55, 0.02);
+  const hammerRod = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.56, 14), steel));
+  hammerRod.position.y = 0.28;
+  const hammerBall = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16), steelPolished));
+  hammerBall.position.y = 0.6;
+  hammer.add(hammerRod, hammerBall);
+  rig.add(hammer);
+
+  /* legs + feet */
+  for (const s of [-1, 1]) {
+    rig.add(rod(new THREE.Vector3(s * 0.84, 0.08, 0.1), new THREE.Vector3(s * 1.26, -0.55, 0.36), 0.058, steelDark));
+    const foot = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.095, 20, 14), steelPolished));
+    foot.position.set(s * 1.26, -0.55, 0.36);
+    rig.add(foot);
+  }
+
+  /* cyan sound rays (from the neon logo) */
+  const rays = [];
+  for (const s of [-1, 1]) {
+    const defs = [[1.84, 0.98, 1.12], [2.06, 0.56, 1.42], [1.98, 0.16, 1.72]];
+    for (const [x, y, len] of defs) {
+      const ray = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.034, len * 0.5, 4, 10),
+        new THREE.MeshBasicMaterial({ color: 0x8ff3ff, transparent: true, opacity: 0.13, toneMapped: false, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+      );
+      ray.position.set(s * x, y, 0.1);
+      ray.rotation.z = s * (Math.PI / 2 - 0.45) + (y - 0.55) * 0.55 * s;
+      rays.push(ray);
+      rig.add(ray);
+    }
+  }
+
+  /* shockwave rings that burst from each bell while ringing */
+  const shocks = [];
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 2; k++) {
+      const m = new THREE.Mesh(
+        new THREE.TorusGeometry(0.5, 0.02, 8, 56),
+        new THREE.MeshBasicMaterial({ color: side < 0 ? 0xffc107 : 0x8ff3ff, transparent: true, opacity: 0, toneMapped: false, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+      );
+      m.position.set(side * BELL_BASE.x, BELL_BASE.y, 0.35);
+      m.visible = false;
+      m.userData = { delay: k * 0.28, side };
+      rig.add(m);
+      shocks.push(m);
+    }
+  }
+
+  /* amber puzzle piece — extruded, floating in front of the dome */
+  function puzzleShape() {
+    const s = new THREE.Shape();
+    s.moveTo(-0.5, -0.5);
+    s.lineTo(0.5, -0.5);
+    s.lineTo(0.5, -0.18);
+    s.quadraticCurveTo(0.8, -0.18, 0.8, 0);
+    s.quadraticCurveTo(0.8, 0.18, 0.5, 0.18);
+    s.lineTo(0.5, 0.5);
+    s.lineTo(0.18, 0.5);
+    s.quadraticCurveTo(0.18, 0.8, 0, 0.8);
+    s.quadraticCurveTo(-0.18, 0.8, -0.18, 0.5);
+    s.lineTo(-0.5, 0.5);
+    s.lineTo(-0.5, 0.18);
+    s.quadraticCurveTo(-0.3, 0.18, -0.3, 0);
+    s.quadraticCurveTo(-0.3, -0.18, -0.5, -0.18);
+    s.closePath();
+    return s;
+  }
+  const puzzle = shadowed(new THREE.Mesh(extrude(puzzleShape(), 0.17, 0.055), [amberMat, amberEdge]));
+  puzzle.position.set(0, 0.66, 1.5);
+  puzzle.rotation.set(0, -0.2, 0);
+  puzzle.scale.setScalar(0.94);
+  rig.add(puzzle);
+
+  const puzzleLight = new THREE.PointLight(0xff9a2e, 0.4, 7, 2);
+  puzzleLight.position.set(0, 0.72, 2.1);
+  rig.add(puzzleLight);
+
+  /* soft amber halo sprite hugging the puzzle (additive, subtle) */
+  const puzzleHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: sunTex, color: 0xffb347, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending,
+    depthWrite: false, fog: false, toneMapped: false
+  }));
+  puzzleHalo.position.set(0.05, 0.66, 1.3);
+  puzzleHalo.scale.set(1.9, 1.9, 1);
+  rig.add(puzzleHalo);
+
+  /* ---------------- floating amber embers around the clock ---------------- */
+  const EMBER_COUNT = stacked ? 42 : 72;
+  const emberBase = new Float32Array(EMBER_COUNT * 3);
+  const emberSeed = new Float32Array(EMBER_COUNT * 2);
+  const emberGeo = new THREE.BufferGeometry();
+  (function buildEmbers() {
+    const r = mulberry32(909);
+    const pos = new Float32Array(EMBER_COUNT * 3);
+    for (let i = 0; i < EMBER_COUNT; i++) {
+      emberBase[i * 3] = (r() - 0.5) * 6.4;
+      emberBase[i * 3 + 1] = -1.2 + r() * 5.2;
+      emberBase[i * 3 + 2] = -0.8 + r() * 3.4;
+      emberSeed[i * 2] = 0.12 + r() * 0.22;
+      emberSeed[i * 2 + 1] = r() * Math.PI * 2;
+      pos[i * 3] = emberBase[i * 3]; pos[i * 3 + 1] = emberBase[i * 3 + 1]; pos[i * 3 + 2] = emberBase[i * 3 + 2];
+    }
+    emberGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      map: emberTex, size: 0.13, sizeAttenuation: true, transparent: true, opacity: 0.52,
+      color: 0xffb757, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false
+    });
+    const pts = new THREE.Points(emberGeo, mat);
+    pts.frustumCulled = false;
+    rig.add(pts);
+  })();
+
+  /* ---------------- ground: shadow catcher + soft blob ---------------- */
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), new THREE.ShadowMaterial({ opacity: 0.4 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  front.add(ground);
+  const blob = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0.62, depthWrite: false, color: 0x000000 })
+  );
+  blob.rotation.x = -Math.PI / 2;
+  blob.scale.set(3.6, 1.5, 1);
+  front.add(blob);
+
+  /* ---------------- bell ding (WebAudio, no assets) ---------------- */
+  let audioCtx = null;
+  function getAudio() {
+    if (audioCtx) return audioCtx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
+    return audioCtx;
+  }
+  function ding() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    try {
+      if (ctx.state === 'suspended') ctx.resume();
+      const now = ctx.currentTime + 0.012;
+      const master = ctx.createGain();
+      master.gain.value = 0.84;
+      master.connect(ctx.destination);
+
+      function strike(t0, amp, pitch) {
+        /* inharmonic bell partials: hum, prime, tierce-ish, fifth, upper */
+        const partials = [
+          [pitch * 0.5, 0.34, 2.3],
+          [pitch, 1.0, 2.0],
+          [pitch * 2.0, 0.46, 1.35],
+          [pitch * 2.99, 0.2, 0.85],
+          [pitch * 4.2, 0.1, 0.45]
+        ];
+        for (const [f, g, d] of partials) {
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = f * (1 + (Math.random() - 0.5) * 0.003);
+          const gn = ctx.createGain();
+          gn.gain.setValueAtTime(0.0001, t0);
+          gn.gain.exponentialRampToValueAtTime(Math.max(0.0002, g * amp), t0 + 0.006);
+          gn.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+          osc.connect(gn); gn.connect(master);
+          osc.start(t0); osc.stop(t0 + d + 0.05);
+        }
+        /* tiny metallic clapper transient */
+        const click = ctx.createOscillator();
+        click.type = 'triangle';
+        click.frequency.setValueAtTime(pitch * 7.5, t0);
+        const cg = ctx.createGain();
+        cg.gain.setValueAtTime(0.0001, t0);
+        cg.gain.exponentialRampToValueAtTime(0.05 * amp, t0 + 0.002);
+        cg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
+        click.connect(cg); cg.connect(master);
+        click.start(t0); click.stop(t0 + 0.05);
+      }
+      strike(now, 0.26, 1174.7);
+      strike(now + 0.19, 0.17, 1318.5);
+    } catch (e) { /* audio is a nice-to-have */ }
+  }
+
+  /* ---------------- layout ---------------- */
+  let L = { camZ: 11.6, camY: 0.75, lookY: 0.42, tiltX: 1.35, tiltY: -0.55, worldY: 0, stacked: false };
+  function computeLayout() {
+    const w = window.innerWidth, h = window.innerHeight, aspect = w / h;
+    const isStacked = w <= 860;
+    const out = { stacked: isStacked, camZ: 11.6, camY: 0.75, lookY: 0.42, tiltX: 1.35, tiltY: -0.55, worldY: 0 };
+    if (isStacked) {
+      out.camZ = 17.6;
+      out.worldY = 2.08;
+      out.tiltX = 0;
+      out.tiltY = -0.4;
+    } else {
+      out.camZ = Math.min(11.6 + Math.max(0, 1.5 - aspect) * 6.0, 20);
+      out.tiltX = 1.35 + Math.max(0, 1.55 - aspect) * 1.6 + Math.min(0.3, Math.max(0, aspect - 1.6) * 0.6);
+      /* never let the clock drift off the right edge on tall / narrow desktop windows */
+      const halfWidthWorld = out.camZ * TAN_HALF_FOV * aspect;
+      out.tiltX = Math.min(out.tiltX, Math.max(0.5, 0.9 * halfWidthWorld - 1.75));
+      out.tiltY = -0.55;
+      out.worldY = 0;
+    }
+    return out;
+  }
+  function applyLayout() {
+    vw = window.innerWidth; vh = window.innerHeight;
+    L = computeLayout();
+    stacked = L.stacked;
+    camera.aspect = vw / vh;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap()));
+    renderer.setSize(vw, vh, false);
+    const shadowSize = stacked ? 1024 : 2048;
+    if (key.shadow.mapSize.x !== shadowSize) {
+      key.shadow.mapSize.set(shadowSize, shadowSize);
+      if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
+    }
+    const city = backdrop.userData.city;
+    if (city) {
+      city.scale.set(stacked ? 0.5 : 1, stacked ? 0.86 : 1, 1);
+      city.position.y = stacked ? -0.9 : 0;
+    }
+    ground.position.set(L.tiltX, L.tiltY - 0.645, 0);
+    blob.position.set(L.tiltX - 0.05, L.tiltY - 0.638, 0.22);
+    world.position.y = L.worldY;
+    if (reduceMotion) renderStill();
+  }
+
+  /* ---------------- interaction state ---------------- */
+  const BASE = { x: 0.07, y: -0.16 };
+  let rotX = BASE.x, rotY = BASE.y, velX = 0, velY = 0;
+  let dragging = false, dragMoved = 0, lastPX = 0, lastPY = 0;
+  let hoverBell = null, hoverPuzzle = false;
+  let heroP = 0, pSmooth = 0;
+  const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  let elapsed = 0, ringActive = false, ringT = 0;
+  const RING_DUR = 2.7;
+  let puzzleSpin = 0, puzzleSpinVel = 0, hammerRot = 0, shakeX = 0, shakeRot = 0;
+  const _v = new THREE.Vector3();
+
+  /* hit-testing bells in screen space (generous target, aspect-corrected) */
+  function bellAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+    let best = null, bestD = Infinity;
+    for (const b of bells) {
+      b.group.getWorldPosition(_v);
+      const dist = _v.distanceTo(camera.position);
+      const world = _v.clone().project(camera);
+      const rNdc = (0.66 / (dist * TAN_HALF_FOV)) * (1.12 + 0.0);
+      const dx = (world.x - nx) / camera.aspect * 1;
+      const dy = world.y - ny;
+      const d = Math.hypot(dx, dy) / rNdc;
+      if (d < 1 && d < bestD) { bestD = d; best = b; }
+    }
+    return best;
+  }
+  function puzzleAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+    puzzle.getWorldPosition(_v);
+    const dist = _v.distanceTo(camera.position);
+    const w = _v.clone().project(camera);
+    const dx = (w.x - nx) / camera.aspect;
+    const dy = w.y - ny;
+    return Math.hypot(dx, dy) < 0.9 / (dist * TAN_HALF_FOV);
+  }
+
+  function triggerRing() {
+    ringActive = true;
+    ringT = 0;
+    puzzleSpinVel += 5.4;
+    ding();
+    if (reduceMotion) {
+      /* no loops for reduced motion: brief static glow is refreshed once */
+      renderStill();
+    }
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true; dragMoved = 0;
+    lastPX = e.clientX; lastPY = e.clientY;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (dragging) {
+      const dx = e.clientX - lastPX, dy = e.clientY - lastPY;
+      dragMoved += Math.abs(dx) + Math.abs(dy);
+      /* on touch let vertical swipes scroll the page instead of tumbling the clock */
+      if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.2 && dragMoved < 14) { dragging = false; return; }
+      velY = dx * 0.0044; velX = dy * 0.0034;
+      rotY = THREE.MathUtils.clamp(rotY + velY, -1.05, 1.05);
+      rotX = THREE.MathUtils.clamp(rotX + velX, -0.48, 0.64);
+      lastPX = e.clientX; lastPY = e.clientY;
+      if (reduceMotion) renderStill();
+    } else if (e.pointerType !== 'touch') {
+      const b = bellAt(e.clientX, e.clientY);
+      hoverBell = b;
+      hoverPuzzle = !b && puzzleAt(e.clientX, e.clientY);
+      canvas.style.cursor = b || hoverPuzzle ? 'pointer' : 'grab';
+      updateHover();
+      if (reduceMotion) renderStill();
+    }
+  });
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (dragMoved < 7) {
+      const b = bellAt(e.clientX, e.clientY);
+      if (b || puzzleAt(e.clientX, e.clientY)) triggerRing();
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', (e) => { dragging = false; try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} });
+  canvas.addEventListener('pointerleave', () => { if (!dragging) { hoverBell = null; hoverPuzzle = false; updateHover(); if (reduceMotion) renderStill(); } });
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    par.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    par.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    if (reduceMotion) { par.x = par.tx; par.y = par.ty; renderStill(); }
+  }, { passive: true });
+
+  const ringBtn = document.getElementById('ringBtn');
+  if (ringBtn) ringBtn.addEventListener('click', triggerRing);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'r' || e.key === 'R') triggerRing();
+    if (e.key === 'ArrowLeft') velY -= 0.05;
+    if (e.key === 'ArrowRight') velY += 0.05;
+    if (e.key === 'ArrowUp') velX -= 0.035;
+    if (e.key === 'ArrowDown') velX += 0.035;
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') && reduceMotion) {
+      rotY = THREE.MathUtils.clamp(rotY + (e.key === 'ArrowRight' ? 0.12 : e.key === 'ArrowLeft' ? -0.12 : 0), -1.05, 1.05);
+      rotX = THREE.MathUtils.clamp(rotX + (e.key === 'ArrowDown' ? 0.09 : e.key === 'ArrowUp' ? -0.09 : 0), -0.48, 0.64);
+      renderStill();
+    }
+  });
+
+  let hoverGlow = 0;
+  function updateHover() {
+    hoverGlow = (hoverBell ? 1 : 0) + (hoverPuzzle ? 1 : 0);
+  }
+
+  /* ---------------- GSAP ScrollTrigger choreography ---------------- */
+  (function initChoreography() {
+    if (reduceMotion) return;
+    if (!(window.gsap && window.ScrollTrigger)) return;
+    try {
+      const gsap = window.gsap;
+      gsap.registerPlugin(window.ScrollTrigger);
+      window.ScrollTrigger.create({
+        trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
+        onUpdate: (self) => { heroP = self.progress; }
+      });
+      gsap.to(['.hero-copy', '.hero-foot'], {
+        opacity: 0, y: -64, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: true }
+      });
+      if (document.querySelector('.manifesto-quote .w')) {
+        root.classList.add('gsap-ready');
+        gsap.fromTo('.manifesto-quote .w', { opacity: 0.12 }, {
+          opacity: 1, ease: 'none', stagger: 0.55,
+          scrollTrigger: { trigger: '.manifesto-quote', start: 'top 80%', end: 'bottom 55%', scrub: 0.5 }
+        });
+      }
+    } catch (err) {
+      root.classList.remove('gsap-ready');
+      console.warn('[SnoozeQuest] Scroll choreography skipped.', err);
+    }
+  })();
+
+  /* ---------------- frame update ---------------- */
+  function updateTransforms(dt, animate) {
+    const k = (rate) => (animate ? 1 - Math.exp(-rate * dt) : 1);
+    const t = elapsed;
+
+    /* parallax + scroll smoothing */
+    par.x += (par.tx - par.x) * k(3.0);
+    par.y += (par.ty - par.y) * k(3.0);
+    pSmooth += (heroP - pSmooth) * k(7.0);
+
+    camera.position.set(par.x * 0.55, L.camY - par.y * 0.28, L.camZ - pSmooth * 1.4);
+    camera.lookAt(par.x * 0.18, L.lookY - par.y * 0.05, 0);
+    world.position.y = L.worldY;
+
+    /* drag physics: inertia, then a gentle settle back to the hero pose */
+    if (!dragging && animate) {
+      rotY = THREE.MathUtils.clamp(rotY + velY, -1.05, 1.05);
+      rotX = THREE.MathUtils.clamp(rotX + velX, -0.48, 0.64);
+      const damp = Math.exp(-2.4 * dt);
+      velY *= damp; velX *= damp;
+      const settle = 1 - Math.exp(-0.75 * dt);
+      rotY += (BASE.y - rotY) * settle;
+      rotX += (BASE.x - rotX) * settle;
+    }
+    tilt.position.set(L.tiltX + pSmooth * 0.1, L.tiltY + pSmooth * 0.95, 0);
+    tilt.rotation.set(rotX - pSmooth * 0.08, rotY + pSmooth * 0.62, 0);
+
+    /* ring envelope */
+    if (ringActive && animate) {
+      ringT += dt;
+      if (ringT >= RING_DUR) { ringActive = false; ringT = 0; }
+    }
+    let env = 0;
+    if (ringActive) {
+      env = Math.max(0, Math.min(1, ringT / 0.04, (RING_DUR - ringT) / 0.55));
+    }
+    const chatter = Math.sin(ringT * 54) * env;
+    const idle = animate ? 1 : 0;
+    const now = performance.now() / 1000;
+
+    /* idle float + ring shake */
+    rig.position.y = Math.sin(t * 0.95) * 0.055 * idle + Math.abs(Math.sin(ringT * 54)) * 0.015 * env;
+    rig.rotation.z = Math.sin(t * 0.6) * 0.022 * idle + chatter * 0.03;
+    rig.rotation.y = Math.sin(t * 0.42 + 0.8) * 0.035 * idle;
+    shakeX = chatter * 0.03;
+    rig.position.x = shakeX;
+
+    /* hammer + bells */
+    const targetHammer = chatter * 0.64;
+    hammerRot += (targetHammer - hammerRot) * k(34);
+    hammer.rotation.z = hammerRot;
+    for (const b of bells) {
+      const base = b.baseRot;
+      const wob = Math.sin(ringT * 54 + (b.side > 0 ? Math.PI : 0)) * 0.17 * env;
+      b.group.rotation.z = base + wob;
+      b.group.position.y = b.baseY + Math.abs(Math.sin(ringT * 54 + (b.side > 0 ? Math.PI : 0))) * 0.035 * env;
+    }
+    key.intensity = 300 + env * 60;
+
+    /* shockwave rings */
+    for (const s of shocks) {
+      const p = (ringT - s.userData.delay) / 0.9;
+      if (ringActive && p > 0 && p < 1) {
+        s.visible = true;
+        const sc = 1 + p * 2.6;
+        s.scale.set(sc, sc, sc);
+        s.material.opacity = Math.pow(1 - p, 2) * 0.85 * env;
+      } else if (s.visible) {
+        s.visible = false;
+      }
+    }
+
+    /* sound rays */
+    for (const ray of rays) {
+      ray.material.opacity = 0.13 + (hoverBell ? 0.16 : 0) + env * (0.55 + 0.25 * Math.sin(ringT * 23));
+      const sy = 1 + env * 0.16 * Math.sin(ringT * 23 + 1);
+      ray.scale.set(1, sy, 1);
+    }
+
+    /* puzzle: slow turn, bob, hover glow, spin on ring */
+    if (animate) {
+      puzzleSpinVel *= Math.exp(-1.9 * dt);
+      puzzleSpin += puzzleSpinVel * dt;
+    }
+    const floatTurn = Math.sin(t * 0.62) * 0.2 * idle;
+    puzzle.rotation.set(0.04 * Math.sin(t * 0.8) * idle, -0.2 + floatTurn + puzzleSpin, Math.sin(t * 0.9 + 0.6) * 0.05 * idle + Math.sin(ringT * 22) * 0.1 * env);
+    puzzle.position.set(Math.sin(t * 0.5) * 0.03 * idle, 0.66 + Math.sin(t * 1.25) * 0.05 * idle + env * 0.05 * Math.abs(Math.sin(ringT * 20)), 1.5);
+    puzzleHalo.position.copy(puzzle.position);
+    puzzleHalo.position.z -= 0.3;
+    puzzleLight.position.set(puzzle.position.x, puzzle.position.y + 0.06, 2.1);
+
+    const hoverP = Math.min(1, hoverGlow) * 0.3;
+    const glow = 0.02 + hoverP + env * 1.25 + 0.015 * Math.sin(t * 1.3) * idle;
+    amberMat.emissiveIntensity = glow;
+    amberEdge.emissiveIntensity = glow * 0.82;
+    puzzleLight.intensity = 0.35 + glow * 8;
+    puzzleHalo.material.opacity = 0.08 + hoverP * 0.28 + env * 0.5 + 0.02 * Math.sin(t * 1.1) * idle;
+
+    /* stars, sun, beacons, embers */
+    starGroup.children.forEach((pts, i) => {
+      pts.material.opacity = pts.userData.baseOpacity + Math.sin(now * (0.7 + i * 0.35) + i * 1.7) * 0.13;
+    });
+    sun.material.opacity = 0.83 + 0.05 * Math.sin(now * 0.45);
+    cool.material.opacity = 0.19 + 0.04 * Math.sin(now * 0.3 + 1.2);
+    for (const b of beacons) {
+      b.material.opacity = 0.35 + 0.6 * Math.pow(Math.max(0, Math.sin(now * 1.5 + b.userData.phase)), 6);
+    }
+    const epos = emberGeo.attributes.position.array;
+    for (let i = 0; i < EMBER_COUNT; i++) {
+      const sp = emberSeed[i * 2], ph = emberSeed[i * 2 + 1];
+      const y0 = emberBase[i * 3 + 1];
+      const y = -1.4 + (((y0 + 1.4) + t * sp) % 5.4);
+      epos[i * 3] = emberBase[i * 3] + Math.sin(t * 0.45 + ph) * 0.28;
+      epos[i * 3 + 1] = y;
+      epos[i * 3 + 2] = emberBase[i * 3 + 2] + Math.cos(t * 0.35 + ph) * 0.18;
+    }
+    emberGeo.attributes.position.needsUpdate = true;
+  }
+
+  function renderStill() {
+    updateTransforms(0, false);
+    renderer.render(scene, camera);
+  }
+
+  /* ---------------- loop control: pause when hidden or off-screen ---------------- */
+  let rafId = 0, lastNow = 0;
+  let pageVisible = !document.hidden;
+  let heroOnScreen = true;
+
+  function frame(now) {
+    rafId = 0;
+    if (!shouldRun()) return;
+    const dt = Math.min(Math.max((now - lastNow) / 1000, 0.0001), 0.05);
+    lastNow = now;
+    elapsed += dt;
+    updateTransforms(dt, true);
+    renderer.render(scene, camera);
+    rafId = window.requestAnimationFrame(frame);
+  }
+  function shouldRun() {
+    return !reduceMotion && pageVisible && heroOnScreen && !root.classList.contains('no-webgl');
+  }
+  function startLoop() {
+    if (rafId || !shouldRun()) return;
+    lastNow = performance.now();
+    rafId = window.requestAnimationFrame(frame);
+  }
+  function stopLoop() {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    if (pageVisible) startLoop(); else stopLoop();
+  });
+
+  if ('IntersectionObserver' in window && heroEl) {
+    const heroIO = new IntersectionObserver((entries) => {
+      heroOnScreen = entries[0].isIntersecting;
+      stage.style.visibility = heroOnScreen ? 'visible' : 'hidden';
+      if (heroOnScreen) startLoop(); else stopLoop();
+    }, { threshold: 0 });
+    heroIO.observe(heroEl);
+  }
+
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    stopLoop();
+    root.classList.remove('gl-ready');
+    root.classList.add('no-webgl');
+  }, false);
+
+  window.addEventListener('resize', () => {
+    applyLayout();
+    if (!reduceMotion) startLoop();
+  });
+
+  /* ---------------- boot: first frame ---------------- */
+  L = computeLayout();
+  stacked = L.stacked;
+  applyLayout();
+  updateTransforms(0, false);
+  renderer.render(scene, camera);
+  root.classList.remove('no-webgl');
+  root.classList.add('gl-ready');
+
+  if (reduceMotion) {
+    /* static render only — no animation loop */
+    renderStill();
+  } else {
+    startLoop();
+  }
+}
+</script>
+</body>
+</html>

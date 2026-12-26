@@ -1,0 +1,5 @@
+# SnoozeQuest marketing site
+User-agent: *
+Allow: /
+
+Sitemap: https://snoozequest.kartavyeah.com/sitemap.xml
